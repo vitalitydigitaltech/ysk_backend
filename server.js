@@ -9,7 +9,7 @@ import crypto from 'crypto';
 const app = express();
 app.set('trust proxy', 1); // Render runs behind a proxy
 // CLIENT_URL: the live site address(es), comma separated. Localhost is always allowed.
-const origins = ['http://localhost:5173', ...(process.env.CLIENT_URL || '').split(',').map(u => u.trim().replace(/\/$/, '')).filter(Boolean)];
+const origins = ['http://localhost:5173','http://localhost:8081', ...(process.env.CLIENT_URL || '').split(',').map(u => u.trim().replace(/\/$/, '')).filter(Boolean)];
 app.use(cors({ origin: origins }));
 app.use(express.json());
 
